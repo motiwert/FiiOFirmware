@@ -1,0 +1,97 @@
+FiiO SNOWSKY DISC V2.73   |   Wi-Fi off, Bluetooth available
+microSD installation kit   |   Disc CFW Installer v0.3.0
+
+READ BEFORE INSTALLING
+
+Use only on a SNOWSKY DISC already running stock V2.73 with its original
+partition layout and stock recovery v18. Check the firmware version in the
+player's About screen. Stop if you have a different version or a previously
+modified recovery. The installer does not enforce this version match.
+
+This unofficial package replaces the recovery filesystem first, then MainOS.
+It keeps the existing kernel and bootloader. It has passed computer checks
+but has not been tested on a physical DISC. A failed write or a system that
+does not boot can require external repair. There is no automatic rollback.
+
+The Wi-Fi menu can still appear. Its normal enable command is routed to Off.
+Wi-Fi services including AirPlay and online updates will be unavailable.
+Bluetooth keeps its existing setting. Saved Wi-Fi networks are not erased.
+
+INSTALL
+
+1. Back up your music and settings. Charge the player fully. Use a reliable,
+   writable microSD card the DISC already recognizes. Start with 300 MiB or
+   more free for the package and backups. The installer requires above
+   40 percent charge or external power. Keep power stable through both reboots.
+
+2. Extract the ZIP on a computer. Copy the entire folder named
+   disc-custom-firmware-installer to the top level of the microSD card.
+   Keep the folder name exactly as supplied. Leave the other files on the
+   computer for reference. Do not use the stock firmware update menu.
+
+   The card should have this layout, with no extra parent folder.
+
+   disc-custom-firmware-installer/
+       app.json
+       disc-custom-firmware-installer
+       icon.png
+       recovery-rootfs.squashfs
+       DISC273-WiFi-OFF.squashfs
+       DISC273-WiFi-OFF.squashfs.sha256
+
+   Use a clean card or move old installer folders, loose firmware images,
+   update.zip, recovery-backup.mtd and any RETRY files to safe storage first.
+   Preserve existing backups separately. Do not merge installer versions.
+
+3. Safely eject the card, insert it in the DISC and open File Browser.
+   Open disc-custom-firmware-installer, select app.json and confirm app
+   installation. Open Disc CFW Installer from the home screen.
+
+4. Press PLAY for INSTALL OS. With this layout the installer finds a single
+   MainOS image. If a picker appears, use VOL+ / VOL- to find exactly
+   DISC273-WiFi-OFF.squashfs and press PLAY. Wait for the checks.
+
+5. On CUSTOM OS, check the full scrolling SHA-256 against this value.
+
+   85d75b456c23fdfb5498ef2012854fa5f12f3689cf2024749ddc5b173cd78fc5
+
+   Press VOL+ to exit if the value differs, if you see a signed OTA screen,
+   or if you do not want recovery replaced. On the matching CUSTOM OS
+   confirmation, PLAY starts the write. Keep the card inserted and power
+   connected if in use. Do not restart or press buttons during the write.
+   The player reboots into recovery, installs MainOS and reboots again.
+
+6. After the home screen returns, check Wi-Fi after a reboot and after a
+   toggle attempt. Pair Bluetooth headphones and test audio. Verify local
+   playback and sleep/wake. Save the backups and logs below on your computer.
+   The modification is in MainOS. The card is only needed for the installer
+   and backups once the installation has succeeded.
+
+BACKUPS AND RECOVERY
+
+* The installer saves recognized stock recovery v18 as recovery-backup.mtd
+  at the card root. It leaves an existing file untouched. Unrecognized
+  recovery can be overwritten without a backup. MainOS is backed up and
+  verified under mainos-backups/ before its first erase. Keep these files
+  with disc-install.log and disc-recovery.log. Back up personal data yourself.
+* On MAINOS UNCHANGED, PLAY: BOOT MAINOS returns to the old system if offered.
+  After an erase attempt, follow the screen. If VOL+: RESTORE is offered,
+  it selects the saved MainOS. Check its checksum and press PLAY: RESTORE.
+  Remove the card during an error only when SAFE TO REMOVE SD appears.
+* After a successful install, returning to the previous MainOS requires
+  another install. If the player boots, keep the original backup intact.
+  Copy the matching mainos-backups/<hash>.squashfs to the card root, move
+  the Wi-Fi-off MainOS image and its .sha256 file off the card, and leave the
+  installer and recovery-rootfs.squashfs together. Run INSTALL OS. Compare the
+  full SHA-256 shown with the original 64-character backup filename stem.
+  Confirm only if they match. This still leaves custom recovery installed.
+* To restore only the recognized stock recovery with a valid
+  recovery-backup.mtd present, run the installer and select VOL-: RECOVERY,
+  then VOL-: RESTORE STOCK. It writes recovery and reboots. It does not undo
+  a MainOS change. The saved Wi-Fi preference can stay off after reverting.
+* If the player cannot boot, the app cannot run from the card on its own.
+  Keep the card and backups intact. Consult the version-specific guidance
+  in DISC273-reference/installer-v0.3.0.md or seek device repair support.
+
+Installer source, license, version-specific documentation and Wi-Fi patch
+sources are in DISC273-reference. No compilation is required for installation.

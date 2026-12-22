@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+*.squashfs
+*.mtd
+/mainos-backups/
+/disc-custom-firmware-installer/
+/SNOWSKY_DISC_update_*.zip
+/stock/
+/scratch/

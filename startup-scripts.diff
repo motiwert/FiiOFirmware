@@ -1,0 +1,111 @@
+--- a/module_driver/driver_default_init_script.sh
++++ b/module_driver/driver_default_init_script.sh
+@@ -6,5 +6,7 @@
+ sh soc_msc.sh
+ sh soc_adc.sh
+ sh bcmdhd.sh
++/sbin/ifconfig wlan0 down 2>/dev/null
++/usr/sbin/rfkill block wifi
+ sh soc_efuse.sh
+ sh soc_watchdog.sh
+--- a/usr/bin/wifi_ap_mode_start.sh
++++ b/usr/bin/wifi_ap_mode_start.sh
+@@ -1,32 +1,4 @@
+ #!/bin/sh
+-
+-killall dnsmasq
+-killall udhcpd
+-killall hostapd
+-
+-rfkill unblock wifi
+-
+-sleep 1
+-
+-#ifconfig ${env_wifi_hostap_interface} up
+-ifconfig wlan0 up
+-
+-if [ ! -e /usr/data/udhcpd.leases ]
+-then
+-    mkdir -p /usr/data
+-    touch /usr/data/udhcpd.leases
+-    chmod +x /usr/data/udhcpd.leases
+-fi
+-
+-HOSTAPD_CONF="/usr/data/hostapd.conf"
+-if [ ! -f "${HOSTAPD_CONF}" ]
+-then
+-    HOSTAPD_CONF="/etc/hostapd.conf"
+-fi
+-
+-hostapd -B "${HOSTAPD_CONF}"  &
+-
+-#ifconfig ${env_wifi_hostap_interface} 192.168.1.1 netmask 255.255.255.0
+-ifconfig wlan0 192.168.237.1 netmask 255.255.255.0
+-
+-udhcpd -f /etc/udhcpd.conf &
++/sbin/ifconfig wlan0 down 2>/dev/null
++/usr/sbin/rfkill block wifi
++exit 1
+--- a/usr/bin/wifi_up.sh
++++ b/usr/bin/wifi_up.sh
+@@ -1,38 +1,4 @@
+ #!/bin/sh
+-
+-PRODUCT_MODEL_DIR="/etc/product_version/"  # 产品型号目录
+-
+-# 获取 PRODUCT_MODEL_DIR 目录下的子目录名
+-product_model=$(basename "$(ls -d $PRODUCT_MODEL_DIR*/)")
+-echo "check product is $product_model, start $product_model wifi config "
+-
+-# 使用传参
+-#if [ "$1" != "" ]; then
+-#    wpa_conf=$1
+-
+-# 使用环境变量
+-#elif [ "${env_wifi_wpa_supplicant_conf}" != "" ]; then
+-#    wpa_conf=${env_wifi_wpa_supplicant_conf}
+-
+-# 使用默认配置
+-#elif [ -f /usr/data/wpa_supplicant.conf ]; then
+-    wpa_conf=/usr/data/wpa_supplicant.conf
+-#fi
+-
+-rfkill unblock wifi
+-ifconfig wlan0 up
+-
+-if [ "$wpa_conf" != "" ]; then
+-	#if [ "$product_model" == "K17" ]; then
+-	#	wpa_supplicant -B -i wlan0 -c $wpa_conf &
+-	#	udhcpc -i wlan0 -x hostname:FIIO_K17&
+-	#elif [ "$product_model" == "K15" ]; then
+-	#	wpa_supplicant -B -i wlan0 -c $wpa_conf &
+-	#	udhcpc -i wlan0 -x hostname:FIIO_K15&
+-	#elif [ "$product_model" == "SR11" ]; then
+-	#	wpa_supplicant -B -i wlan0 -c $wpa_conf &
+-	#	udhcpc -i wlan0 -x hostname:FIIO_SR11&
+-	#fi
+-	wpa_supplicant -B -i wlan0 -c $wpa_conf &
+-	udhcpc -i wlan0 -x hostname:FIIO_$product_model &
+-fi
++/sbin/ifconfig wlan0 down 2>/dev/null
++/usr/sbin/rfkill block wifi
++exit 1
+--- a/usr/project/fiio_init.sh
++++ b/usr/project/fiio_init.sh
+@@ -53,6 +53,16 @@
+ fi
+ 
+ start_fiio() {
++    # Reapply the Wi-Fi block after device setup and on every player restart.
++    /sbin/ifconfig wlan0 down 2>/dev/null
++    /usr/sbin/rfkill block wifi
++    local radio_db=/usr/data/fiio/db/sysconfig.db
++    if [ -f "$radio_db" ] && [ -s "$radio_db" ]; then
++        /usr/bin/sqlite3 -batch -cmd '.timeout 500' "$radio_db" \
++            'UPDATE SYSCONFIG SET WIFI_STATUS=0
++             WHERE ID=1 AND WIFI_STATUS IS NOT 0' ||
++            echo 'DISC: could not reset saved Wi-Fi setting' >&2
++    fi
+     local startup_reason=${1:-boot}
+     if [ "$COREDUMP_FLAG" = "1" ]; then
+         # 调试固件单独记录堆损坏等 stderr 信息，给 core 留出写盘时间。
