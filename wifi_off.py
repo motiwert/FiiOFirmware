@@ -89,7 +89,7 @@ def replace_once(data, old, new):
     return data.replace(old, new)
 
 
-def modify(files):
+def modify(files, *, hide_menu=False, english=False):
     """Return a new mapping. Values are (SquashFS metadata, bytes or None)."""
     result = files.copy()
     for path in REMOVED:
@@ -105,6 +105,17 @@ def modify(files):
     ):
         meta, data = files[path]
         result[path] = (meta, transform(data))
+    if hide_menu or english:
+        from hide_wifi import remove_wifi
+        path = "usr/bin/mq_ui"
+        meta, data = files[path]
+        result[path] = (meta, remove_wifi(data))
+    if english:
+        import english_ui
+        for path, translator in [(english_ui.UI, english_ui.translate),
+                                 (english_ui.SETTINGS, english_ui.settings)]:
+            meta, data = result[path]
+            result[path] = (meta, translator(data))
     return result
 
 
@@ -180,7 +191,7 @@ def stock_file(source, temp):
     return path
 
 
-def build(source, output):
+def build(source, output, *, hide_menu=False, english=False):
     if os.path.lexists(output):
         raise FileExistsError(f"Output already exists: {output}")
     with tempfile.TemporaryDirectory(dir=output.parent) as work:
@@ -190,7 +201,7 @@ def build(source, output):
             timestamp = struct.unpack_from("<I", f.read(12), 8)[0]
         pseudo = temp / "files.pseudo"
         original = read_fs(stock, pseudo)
-        expected = modify(original)
+        expected = modify(original, hide_menu=hide_menu, english=english)
         image = temp / "wifi-off.squashfs"
         write_fs(expected, pseudo, image, timestamp)
         pseudo.unlink()
@@ -203,7 +214,7 @@ def build(source, output):
             raise ValueError("Output exceeds stock filesystem size")
         # Publish only the fully checked file and never overwrite an earlier build.
         os.link(image, output)
-        print(f"Verified {len(actual)} entries. Removed {len(REMOVED)}, changed {len(START_WIFI) + 3}.")
+        print(f"Verified {len(actual)} entries. Removed {len(REMOVED)}, changed {len(START_WIFI) + 3 + int(hide_menu or english) + int(english)}.")
         print(f"{file_hash(output)}  {output}")
 
 
@@ -211,8 +222,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stock", type=Path, help="Original V2.73 rootfs.squashfs or inspection ZIP")
     parser.add_argument("output", type=Path, help="New standalone .squashfs file")
+    parser.add_argument("--hide-menu", action="store_true",
+                        help="Remove the Wi-Fi settings row and pull-down button")
+    parser.add_argument("--english", action="store_true",
+                        help="Hide Wi-Fi controls and translate built-in messages in English mode")
     args = parser.parse_args()
     try:
-        build(args.stock.resolve(), args.output.absolute())
+        build(args.stock.resolve(), args.output.absolute(), hide_menu=args.hide_menu, english=args.english)
     except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as exc:
         sys.exit(f"Build failed: {exc}")
