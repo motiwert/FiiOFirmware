@@ -5,7 +5,7 @@ This unofficial modification keeps Wi-Fi off during normal player use while pres
 **[Download the microSD installer](installer/FiiO-DISC-V2.73-WiFi-OFF-microSD.zip?raw=true)** · [Installation and recovery guide](INSTALL.txt) · [ZIP checksum](installer/FiiO-DISC-V2.73-WiFi-OFF-microSD.zip.sha256)
 
 > [!WARNING]
-> Use only on a SNOWSKY DISC already running **stock V2.73 with recovery v18 and the original partition layout**. The installer replaces the recovery filesystem and then the main operating system. A failed installation can prevent booting. There is no automatic rollback. The build passed computer checks and has not been tested on a physical DISC.
+> Use only on a SNOWSKY DISC already running **stock V2.73 with recovery v18 and the original partition layout**. The installer replaces the recovery filesystem and then the main operating system. A failed installation can prevent booting. There is no automatic rollback. The build passed computer checks and has been tested on a physical DISC.
 
 ## Installation
 
