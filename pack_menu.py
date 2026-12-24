@@ -25,8 +25,8 @@ ENGLISH_SOURCES = ('english_ui.py', 'english_labels.json', 'test_english.py',
                    'ENGLISH-BUILD.md', 'ENGLISH-INSTALL.txt')
 
 
-MONO_SOURCES = ('mono_fix.py', 'test_player.py', 'decoder_probe.c',
-                'MONOFIX-BUILD.md', 'MONOFIX-INSTALL.txt')
+MONO_SOURCES = ('pcm_handoff.py','test_handoff.py','pipeline.c','mono_fix.py', 'test_player.py', 'decoder_probe.c',
+                'MONOFIX2-BUILD.md', 'MONOFIX2-INSTALL.txt')
 
 
 def sources(english, mono=False):
@@ -42,10 +42,10 @@ def sources(english, mono=False):
 def build(image, *, english=False, mono=False):
     if mono:
         english = True
-        kit = TEMPLATE.with_name('FiiO-DISC-V2.73-MonoFix-microSD.zip')
-        main_hash = '18e54ff4ae9efa7a1bdf5a3b9149e2a0a7306741ec33ffd9809a64ea086d52a9'
-        filename = 'DISC273-MonoFix.squashfs'
-        guide_name = 'MONOFIX-INSTALL.txt'
+        kit = TEMPLATE.with_name('FiiO-DISC-V2.73-MonoFix2-microSD.zip')
+        main_hash = 'f901154e2747c663fea9043c4bb1f7dc2ca4b1774363a7edfc1e610b8f31f4f5'
+        filename = 'DISC273-MonoFix2.squashfs'
+        guide_name = 'MONOFIX2-INSTALL.txt'
         changes = b'Wi-Fi-off, menu, English UI and mono playback patches'
     elif english:
         kit = TEMPLATE.with_name('FiiO-DISC-V2.73-English-microSD.zip')

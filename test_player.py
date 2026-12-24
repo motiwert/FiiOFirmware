@@ -5,7 +5,8 @@ from unicorn import Uc, UC_ARCH_MIPS, UC_MODE_MIPS32, UC_MODE_LITTLE_ENDIAN, UC_
 from unicorn.mips_const import UC_MIPS_REG_A0 as A0, UC_MIPS_REG_A1 as A1, UC_MIPS_REG_A2 as A2, UC_MIPS_REG_A3 as A3, UC_MIPS_REG_SP as SP, UC_MIPS_REG_RA as RA, UC_MIPS_REG_PC as PC, UC_MIPS_REG_V0 as V0
 def check(path):
     data=Path(path).read_bytes()
-    if hashlib.sha256(data).hexdigest()!='6683770849bcdc177d650ad2ddc792890f2ad6c7648af01e9f07d7296991fb68':
+    from pcm_handoff import PLAYER_IN, PLAYER_OUT
+    if hashlib.sha256(data).hexdigest() not in (PLAYER_IN,PLAYER_OUT):
         raise ValueError('Expected Wi-Fi-off V2.73 mq_player')
     c=Uc(UC_ARCH_MIPS,UC_MODE_LITTLE_ENDIAN | UC_MODE_MIPS32)
     c.mem_map(0x400000,0x800000)

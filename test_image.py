@@ -71,7 +71,10 @@ class ImageTests(unittest.TestCase):
     def setUpClass(cls):
         cls.player = contents(mod.PLAYER)
         # Test only the known player build in the emulator.
-        if mod.digest(cls.player) != "6683770849bcdc177d650ad2ddc792890f2ad6c7648af01e9f07d7296991fb68":
+        if mod.digest(cls.player) not in {
+            "6683770849bcdc177d650ad2ddc792890f2ad6c7648af01e9f07d7296991fb68",
+            "5b365c2f525f1fbfaf15a548c1e0f5562d0d009c4d480c276c161f46c0ef1405",
+        }:
             raise ValueError("Unexpected player build")
 
     def test_driver_and_helpers(self):

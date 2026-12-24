@@ -1,0 +1,143 @@
+FiiO SNOWSKY DISC V2.73   |   MonoFix2, English UI, Wi-Fi off
+Experimental microSD kit   |   Disc CFW Installer v0.3.0
+
+READ BEFORE INSTALLING
+
+The first MonoFix build had a report of slow, low-pitched playback.
+This revision also corrects the channel count passed to the local player
+after decoding a low-rate mono track. The fix passed emulation only.
+First try a stereo copy of the affected song on your existing firmware.
+If that also sounds slow, skip this experimental install.
+
+This optional test build changes playback of low-rate mono tracks in the
+built-in player. It lets the decoder follow the requested output rate
+for mono audio up to 32 kHz. It also lets the decoder finish returning
+buffered audio when converting to a higher rate. It does not edit files
+on your card, raise the headset microphone rate or add higher frequencies.
+Your own tracks are not bundled with this kit.
+
+If you only need to play a few affected tracks, using converted copies
+avoids a firmware write. This build has no physical DISC test results.
+
+In English, the empty title in Now Playing and the pull-down panel reads
+"Nothing playing". The artist stays "FIIO". The system language row,
+factory screens and built-in fallback labels use English. Your music
+tags, artwork and filenames are unchanged.
+
+This build removes the Wi-Fi row from Settings and the Wi-Fi button from
+the pull-down panel. Bluetooth and Home share the top row of the panel.
+The Streaming tile and factory diagnostics remain. The earlier Wi-Fi block
+is still active. AirPlay and online updates remain unavailable. Saved Wi-Fi
+networks and Bluetooth settings are left alone.
+
+Use only on a SNOWSKY DISC with the original partition layout running
+either stock V2.73 with recovery v18 or the earlier V2.73 Wi-Fi-off,
+NoWiFiMenu, English or first MonoFix kits with the bundled v0.3.0 installer recovery.
+Check the firmware version in About.
+Stop if the version, layout or recovery is different or uncertain. The
+installer does not enforce this combination.
+
+This unofficial build has passed computer tests only. It has not been
+tested on a physical DISC. The installer replaces recovery first, then
+MainOS. It keeps the existing kernel and bootloader. A failed write or
+a system that does not boot can require external repair. There is no
+automatic rollback.
+
+IF YOU INSTALLED AN EARLIER CUSTOM KIT
+
+Before starting, copy recovery-backup.mtd, mainos-backups/ and both
+installation logs from the card to your computer. Verify the copies.
+Keep the previous installer ZIP separately. The installer cannot recreate
+your original stock recovery backup from the current custom recovery.
+Use a fresh card or move the old installer folder and loose images off
+the card. Never merge the two folders. Reinstall the app from this kit.
+
+INSTALL
+
+1. Back up your music and settings. Charge the player fully. Use a reliable,
+   writable microSD card the DISC already recognizes. Start with 300 MiB or
+   more free for the package and backups. The installer requires above
+   40 percent charge or external power. Keep power stable through both reboots.
+
+2. Extract the ZIP on a computer. Copy the entire folder named
+   disc-custom-firmware-installer to the top level of the microSD card.
+   Keep the folder name exactly as supplied. Leave the other files on the
+   computer for reference. Do not use the stock firmware update menu.
+
+   The card should have this layout, with no extra parent folder.
+
+   disc-custom-firmware-installer/
+       app.json
+       disc-custom-firmware-installer
+       icon.png
+       recovery-rootfs.squashfs
+       DISC273-MonoFix2.squashfs
+       DISC273-MonoFix2.squashfs.sha256
+
+   Use a clean card or move old installer folders, loose firmware images,
+   update.zip, recovery-backup.mtd and any RETRY files to safe storage first.
+   Preserve existing backups separately. Do not merge installer versions.
+
+3. Safely eject the card, insert it in the DISC and open File Browser.
+   Open disc-custom-firmware-installer, select app.json and confirm app
+   installation. Open Disc CFW Installer from the home screen.
+
+4. Press PLAY for INSTALL OS. With this layout the installer finds a single
+   MainOS image. If a picker appears, use VOL+ / VOL- to find exactly
+   DISC273-MonoFix2.squashfs and press PLAY. Wait for the checks.
+
+5. On CUSTOM OS, check the full scrolling SHA-256 against this value.
+
+   f901154e2747c663fea9043c4bb1f7dc2ca4b1774363a7edfc1e610b8f31f4f5
+
+   Press VOL+ to exit if the value differs, if you see a signed OTA screen,
+   or if you do not want recovery replaced. On the matching CUSTOM OS
+   confirmation, PLAY starts the write. Keep the card inserted and power
+   connected if in use. Do not restart or press buttons during the write.
+   The player reboots into recovery, installs MainOS and reboots again.
+
+6. At low volume, open the original 16 kHz mono file, not a converted
+   copy. Time the original track with a stopwatch at 1x speed. The sample
+   used for testing should take about 2 minutes 14 seconds. The displayed
+   duration alone cannot establish playback speed.
+   Check wired and Bluetooth playback separately. Test seeking and moving
+   between this track and a regular 44.1 or 48 kHz stereo song. If the
+   built-in decoder behaves unexpectedly, preserve the installation logs.
+
+7. Select English. With no track loaded, look for "Nothing playing" in
+   Now Playing and the pull-down panel. Check that a real song title
+   replaces it during playback. Check Settings and the pull-down panel.
+   Neither should show a Wi-Fi control. Check that Bluetooth opens the
+   correct screen, pair headphones and test playback. Switch languages
+   and back, then check the rows again. Check sleep, wake and reboot.
+   Save the new backups and logs on your computer in a separate folder.
+   Once installation succeeds the changes remain without the card.
+
+BACKUPS AND RECOVERY
+
+* The installer saves recognized stock recovery v18 as recovery-backup.mtd
+  at the card root. It leaves an existing file untouched. Unrecognized
+  recovery can be overwritten without a backup. MainOS is backed up and
+  verified under mainos-backups/ before its first erase. Keep these files
+  with disc-install.log and disc-recovery.log. Back up personal data yourself.
+* On MAINOS UNCHANGED, PLAY: BOOT MAINOS returns to the old system if offered.
+  After an erase attempt, follow the screen. If VOL+: RESTORE is offered,
+  it selects the saved MainOS. Check its checksum and press PLAY: RESTORE.
+  Remove the card during an error only when SAFE TO REMOVE SD appears.
+* After a successful install, returning to the previous MainOS requires
+  another install. If the player boots, keep the original backup intact.
+  Copy the matching mainos-backups/<hash>.squashfs to the card root, move
+  the MonoFix2 MainOS image and its .sha256 file off the card, and leave the
+  installer and recovery-rootfs.squashfs together. Run INSTALL OS. Compare the
+  full SHA-256 shown with the original 64-character backup filename stem.
+  Confirm only if they match. This still leaves custom recovery installed.
+* To restore only the recognized stock recovery with a valid
+  recovery-backup.mtd present, run the installer and select VOL-: RECOVERY,
+  then VOL-: RESTORE STOCK. It writes recovery and reboots. It does not undo
+  a MainOS change. The saved Wi-Fi preference can stay off after reverting.
+* If the player cannot boot, the app cannot run from the card on its own.
+  Keep the card and backups intact. Consult the version-specific guidance
+  in DISC273-reference/installer-v0.3.0.md or seek device repair support.
+
+Installer source, license, version-specific documentation and firmware patch
+sources are in DISC273-reference. No compilation is required for installation.
