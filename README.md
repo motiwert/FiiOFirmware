@@ -1,4 +1,29 @@
-# FiiO SNOWSKY DISC V2.73 · English interface fixes
+# FiiO SNOWSKY DISC V2.73 · MonoFix
+
+**Experimental prerelease.** MonoFix corrects fast, high-pitched playback of low-rate mono files in the built-in player. It keeps the [English interface fixes](#english-interface-fixes), hidden Wi-Fi controls and Wi-Fi block. Bluetooth audio remains available.
+
+> [!WARNING]
+> This build has passed computer tests only. It has not been tested on a physical DISC. The installer replaces recovery and MainOS. An interrupted or failed installation can prevent the player from booting. There is no automatic rollback. Read the [installation and recovery guide](MONOFIX-INSTALL.txt) first and preserve your original backups on a computer.
+
+**[Download the MonoFix microSD kit](installer/FiiO-DISC-V2.73-MonoFix-microSD.zip?raw=true)** · [ZIP checksum](installer/FiiO-DISC-V2.73-MonoFix-microSD.zip.sha256) · [Patch source ZIP](installer/DISC273-MonoFix-source.zip?raw=true) · [Source checksum](installer/DISC273-MonoFix-source.zip.sha256) · [Build and verification](MONOFIX-BUILD.md)
+
+Use only with the original DISC partition layout and either stock V2.73 with recovery v18 or an earlier Wi-Fi-off, NoWiFiMenu or English V2.73 kit with its bundled v0.3.0 recovery. Start with a clean installer folder. Keep the previous kit and backups separate.
+
+### What changed
+
+When the player requests a different output rate for mono audio up to 32 kHz, the decoder now resamples the audio. It also finishes returning buffered samples when converting to a higher rate. Files on the card stay unchanged. The patch does not change Bluetooth microphone quality.
+
+In emulation, a 16 kHz mono MP3 lasting 133.596 seconds produced 133.595 seconds of audio at 48 kHz. The original decoder produced 44.532 seconds at that output rate. Standard 44.1 and 48 kHz stereo samples produced identical output before and after the patch.
+
+| MonoFix file | SHA-256 |
+| --- | --- |
+| Installer ZIP | `ab1ac1a2435a2944ea320c719e32fea14129322634795e8781c0e189cd1ecee5` |
+| MainOS on the confirmation screen | `18e54ff4ae9efa7a1bdf5a3b9149e2a0a7306741ec33ffd9809a64ea086d52a9` |
+
+---
+
+## English interface fixes
+
 
 When English is selected, the empty Now Playing screen and pull-down panel show **Nothing playing** with **FIIO** underneath. The system language row reads **Language**. The [translation table](english_labels.json) covers 266 built-in labels and fallback messages, including factory diagnostics. Chinese track metadata remains intact.
 

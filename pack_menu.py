@@ -25,18 +25,29 @@ ENGLISH_SOURCES = ('english_ui.py', 'english_labels.json', 'test_english.py',
                    'ENGLISH-BUILD.md', 'ENGLISH-INSTALL.txt')
 
 
-def sources(english):
+MONO_SOURCES = ('mono_fix.py', 'test_player.py', 'decoder_probe.c',
+                'MONOFIX-BUILD.md', 'MONOFIX-INSTALL.txt')
+
+
+def sources(english, mono=False):
     stream = BytesIO()
     with ZipFile(stream, 'w') as archive:
-        for name in SOURCES + (ENGLISH_SOURCES if english else ()):
+        for name in SOURCES + (ENGLISH_SOURCES if english else ()) + (MONO_SOURCES if mono else ()):
             info = ZipInfo(name, (2026, 12, 23, 0, 0, 0))
             info.external_attr = 0o100644 << 16
             archive.writestr(info, (ROOT / name).read_bytes(), compress_type=ZIP_DEFLATED)
     return stream.getvalue()
 
 
-def build(image, *, english=False):
-    if english:
+def build(image, *, english=False, mono=False):
+    if mono:
+        english = True
+        kit = TEMPLATE.with_name('FiiO-DISC-V2.73-MonoFix-microSD.zip')
+        main_hash = '18e54ff4ae9efa7a1bdf5a3b9149e2a0a7306741ec33ffd9809a64ea086d52a9'
+        filename = 'DISC273-MonoFix.squashfs'
+        guide_name = 'MONOFIX-INSTALL.txt'
+        changes = b'Wi-Fi-off, menu, English UI and mono playback patches'
+    elif english:
         kit = TEMPLATE.with_name('FiiO-DISC-V2.73-English-microSD.zip')
         main_hash = '5a80bd7c9b5ed32438ea6584395cdcdd2e2d28924eb96d5e0caa981948462eb5'
         filename = 'DISC273-English.squashfs'
@@ -59,7 +70,7 @@ def build(image, *, english=False):
         'START-HERE.txt': guide,
         APP + filename: main,
         APP + filename + '.sha256': f'{main_hash}  {filename}\n'.encode(),
-        REF + 'WiFi-patch-source.zip': sources(english),
+        REF + 'WiFi-patch-source.zip': sources(english, mono),
     }
     checks = kit.with_suffix('.zip.sha256')
     if kit.exists() or checks.exists():
@@ -98,5 +109,6 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('image', type=Path)
     parser.add_argument('--english', action='store_true', help='Package the English build')
+    parser.add_argument('--mono', action='store_true', help='Package the English build with mono playback fixes')
     args = parser.parse_args()
-    build(args.image, english=args.english)
+    build(args.image, english=args.english, mono=args.mono)
