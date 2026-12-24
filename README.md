@@ -2,6 +2,8 @@
 
 Both variants include **MonoFix 2** for low-rate mono playback and the **full English interface fixes**. Both support Bluetooth audio. Choose the version that matches how you want to use Wi-Fi.
 
+<p dir="rtl" lang="he">הנגן מכיל אפשרות WiFi שמאפשר חיבור לאינטרנט. הגירסה הכשרה מבטלת אפשרות זו, מלבד התיקונים הנוספים של שמיעת קבצי מונו כמו מקול הלשון, וכן תפריטים באנגלית ללא כיתוב בסינית</p>
+
 ## Compare firmware variants
 
 | Feature | Standard | Kosher - WiFi Less |
