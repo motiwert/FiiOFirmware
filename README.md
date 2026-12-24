@@ -2,6 +2,19 @@
 
 Both variants include **MonoFix 2** for low-rate mono playback and the **full English interface fixes**. Both support Bluetooth audio. Choose the version that matches how you want to use Wi-Fi.
 
+## Compare firmware variants
+
+| Feature | Standard | Kosher - WiFi Less |
+| --- | --- | --- |
+| Full English fixes | ✅ | ✅ |
+| Mono playback fix (MonoFix 2) | ✅ | ✅ |
+| Bluetooth audio | ✅ | ✅ |
+| Wi-Fi | Original functionality | Disabled and hidden |
+| Test status | Computer tested | Tested on a DISC |
+| Download | [Standard ZIP](https://github.com/motiwert/FiiOFirmware/blob/v2.73-standard/installer/FiiO-DISC-V2.73-StockWiFi-microSD.zip?raw=true) | [Kosher ZIP](https://github.com/motiwert/FiiOFirmware/blob/v2.73-monofix2/installer/FiiO-DISC-V2.73-MonoFix2-microSD.zip?raw=true) |
+
+## Installation, checksums and source
+
 | Firmware | Wi-Fi | microSD installer | Source |
 | --- | --- | --- | --- |
 | **Standard** | Original FiiO menus and services | **[Download ZIP](https://github.com/motiwert/FiiOFirmware/blob/v2.73-standard/installer/FiiO-DISC-V2.73-StockWiFi-microSD.zip?raw=true)** · [Install](standard/INSTALL.txt) · [SHA-256](installer/FiiO-DISC-V2.73-StockWiFi-microSD.zip.sha256) | [Build](standard/README.md) · [Source ZIP](https://github.com/motiwert/FiiOFirmware/blob/v2.73-standard/installer/DISC273-StockWiFi-source.zip?raw=true) |
