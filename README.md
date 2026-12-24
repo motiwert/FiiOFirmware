@@ -1,33 +1,45 @@
-# FiiO SNOWSKY DISC V2.73 · MonoFix 2
+# FiiO SNOWSKY DISC V2.73
 
-**Tested on a physical DISC.** A DISC owner confirmed that the affected 16 kHz mono MP3 played normally after installing MonoFix 2. Wi-Fi stays disabled and its controls stay hidden. Bluetooth audio and the English interface fixes remain available.
+Both variants include **MonoFix 2** for low-rate mono playback and the **full English interface fixes**. Both support Bluetooth audio. Choose the version that matches how you want to use Wi-Fi.
+
+| Firmware | Wi-Fi | microSD installer | Source |
+| --- | --- | --- | --- |
+| **Standard** | Original FiiO menus and services | **[Download ZIP](https://github.com/motiwert/FiiOFirmware/blob/v2.73-standard/installer/FiiO-DISC-V2.73-StockWiFi-microSD.zip?raw=true)** · [Install](standard/INSTALL.txt) · [SHA-256](installer/FiiO-DISC-V2.73-StockWiFi-microSD.zip.sha256) | [Build](standard/README.md) · [Source ZIP](https://github.com/motiwert/FiiOFirmware/blob/v2.73-standard/installer/DISC273-StockWiFi-source.zip?raw=true) |
+| **Kosher - WiFi Less** | Disabled in the player, with controls hidden | **[Download ZIP](https://github.com/motiwert/FiiOFirmware/blob/v2.73-monofix2/installer/FiiO-DISC-V2.73-MonoFix2-microSD.zip?raw=true)** · [Install](MONOFIX2-INSTALL.txt) · [SHA-256](installer/FiiO-DISC-V2.73-MonoFix2-microSD.zip.sha256) | [Build](MONOFIX2-BUILD.md) · [Source ZIP](https://github.com/motiwert/FiiOFirmware/blob/v2.73-monofix2/installer/DISC273-MonoFix2-source.zip?raw=true) |
+
+**Standard** passed computer tests. On a DISC previously running the Wi-Fi-disabled version, you may need to enable Wi-Fi in Settings. Saved networks may reconnect.
+
+**Kosher - WiFi Less** is the unchanged MonoFix 2 package. A DISC owner confirmed normal playback of the affected 16 kHz mono MP3. The Wi-Fi block applies to the player software. It cannot guarantee radio silence during boot, recovery or privileged third-party app use.
 
 > [!WARNING]
-> Avoid the [first MonoFix build](https://github.com/motiwert/FiiOFirmware/releases/tag/v2.73-monofix). A DISC owner reported slow playback over both wired and Bluetooth outputs.
+> Read the installation guide for your variant and check compatibility before flashing. Preserve your original backups on a computer. Use one installer folder at a time. The installer writes recovery and MainOS. A failed write can prevent booting. There is no automatic rollback.
 
-**[Download the MonoFix 2 microSD kit](installer/FiiO-DISC-V2.73-MonoFix2-microSD.zip?raw=true)** · [ZIP checksum](installer/FiiO-DISC-V2.73-MonoFix2-microSD.zip.sha256) · [Patch source ZIP](installer/DISC273-MonoFix2-source.zip?raw=true) · [Source checksum](installer/DISC273-MonoFix2-source.zip.sha256) · [Build and tests](MONOFIX2-BUILD.md)
+## Verify MainOS before confirming
 
-The ZIPs predate this test and still describe emulation results only. The installer and checksums are unchanged.
+Match the full SHA-256 shown on the CUSTOM OS screen to your variant. Exit with VOL+ if it differs.
 
-Read the **[installation and recovery guide](MONOFIX2-INSTALL.txt)** first. Check the partition layout, firmware and recovery versions. Save the original backups on a computer. The installer replaces recovery and MainOS. A failed write can prevent booting and there is no automatic rollback.
+| Variant | MainOS SHA-256 |
+| --- | --- |
+| Standard | `3a7c6d6492a7bb41ab3c5ae3d1568add6da3cd1223f62517488f9fce5f90ab1d` |
+| Kosher - WiFi Less | `f901154e2747c663fea9043c4bb1f7dc2ca4b1774363a7edfc1e610b8f31f4f5` |
 
-### What changed
+## Mono playback
 
 The decoder resamples mono tracks up to 32 kHz when the player requests a higher rate. It outputs two channels, but the first MonoFix build still told the next stage to expect one. MonoFix 2 passes the correct channel count in both local playback paths. Files on the card stay unchanged.
 
 In emulation, a 133.596-second mono MP3 at 16 kHz produced 133.595 seconds of output at both 44.1 and 48 kHz. The first build produced 267.19 seconds at 48 kHz in the same test.
 
-| MonoFix 2 file | SHA-256 |
-| --- | --- |
-| Installer ZIP | `14ef30f37e982fba2cb1356292a37ebf2fad8d45f2b50e216a28197cd097ac61` |
-| MainOS on the confirmation screen | `f901154e2747c663fea9043c4bb1f7dc2ca4b1774363a7edfc1e610b8f31f4f5` |
-
----
-
 ## English interface fixes
 
 
 When English is selected, the empty Now Playing screen and pull-down panel show **Nothing playing** with **FIIO** underneath. The system language row reads **Language**. The [translation table](english_labels.json) covers 266 built-in labels and fallback messages, including factory diagnostics. Chinese track metadata remains intact.
+
+<details>
+<summary>Archived versions and build notes</summary>
+
+Avoid the [first MonoFix release](https://github.com/motiwert/FiiOFirmware/releases/tag/v2.73-monofix). A DISC owner reported slow playback on wired and Bluetooth outputs.
+
+## Earlier English-only update with Wi-Fi disabled
 
 This build keeps Wi-Fi disabled and removes the Wi-Fi controls from Settings and the pull-down panel. Bluetooth audio remains available.
 
@@ -78,3 +90,5 @@ To verify the archive from the repository root on Linux, run
 [BUILD.md](BUILD.md) explains the filesystem modification, build inputs and nine host tests. [wifi_off.py](wifi_off.py) builds the modified MainOS image, [test_image.py](test_image.py) exercises it, and [startup-scripts.diff](startup-scripts.diff) shows the shell changes. The Wi-Fi block applies to the stock player software. It cannot guarantee radio silence during early boot, recovery or privileged third-party software use.
 
 The ZIP bundles the unmodified [Disc Custom Firmware Installer v0.3.0](https://github.com/linuxct/snowsky-disc-custom-firmware-installer-applet/releases/tag/v0.3.0) and its matching recovery image. The `DISC273-reference` folder inside the archive contains the installer source, AGPL-3.0 license, version-specific documentation and provenance. The installer license does not cover FiiO firmware.
+
+</details>
