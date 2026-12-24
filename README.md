@@ -4,6 +4,13 @@ Both variants include **MonoFix 2** for low-rate mono playback and the **full En
 
 <p dir="rtl" lang="he">הנגן מכיל אפשרות WiFi שמאפשר חיבור לאינטרנט. הגירסה הכשרה מבטלת אפשרות זו, מלבד התיקונים הנוספים של שמיעת קבצי מונו כמו מקול הלשון, וכן תפריטים באנגלית ללא כיתוב בסינית</p>
 
+> [!WARNING]
+> **Unofficial firmware. Install at your own risk.** A failed installation can cause data loss or prevent the DISC from booting. Back up first. Read the [firmware disclaimer](DISCLAIMER.md) before installing.
+
+<p dir="rtl" lang="he">קושחה לא רשמית. ההתקנה באחריות המשתמש ועלולה לגרום לאובדן נתונים או להשבתת הנגן. יש לגבות את הנתונים ולקרוא את <a href="DISCLAIMER.md#אזהרה-והגבלת-אחריות">האזהרה והגבלת האחריות</a> לפני ההתקנה.</p>
+
+The [MIT License](LICENSE) covers original project code and documentation only. See [third-party notices](THIRD_PARTY_NOTICES.md) for FiiO firmware and the [AGPL-licensed installer](LICENSES/AGPL-3.0.txt).
+
 ## Compare firmware variants
 
 | Feature | Standard | Kosher - WiFi Less |
