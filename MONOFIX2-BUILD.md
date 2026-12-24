@@ -1,6 +1,6 @@
-# DISC V2.73 MonoFix2 experimental build
+# DISC V2.73 MonoFix2 build
 
-Read MONOFIX2-INSTALL.txt before considering a firmware write. This build has no physical device test results. A stereo copy of the affected file can avoid a firmware change.
+Read MONOFIX2-INSTALL.txt before considering a firmware write. A DISC owner confirmed that the affected 16 kHz mono MP3 played normally after installing MonoFix 2. A stereo copy of the affected file can avoid a firmware change.
 
 ## Changes
 

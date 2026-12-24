@@ -1,11 +1,13 @@
 # FiiO SNOWSKY DISC V2.73 · MonoFix 2
 
-**Experimental prerelease.** MonoFix 2 addresses slow, low-pitched playback of low-rate mono tracks. Wi-Fi stays disabled and its controls stay hidden. Bluetooth audio and the English interface fixes remain available.
+**Tested on a physical DISC.** A DISC owner confirmed that the affected 16 kHz mono MP3 played normally after installing MonoFix 2. Wi-Fi stays disabled and its controls stay hidden. Bluetooth audio and the English interface fixes remain available.
 
 > [!WARNING]
-> Avoid the [first MonoFix build](https://github.com/motiwert/FiiOFirmware/releases/tag/v2.73-monofix). A DISC owner reported slow playback over both wired and Bluetooth outputs. The revised mono fix has passed emulation tests and still needs confirmation on a physical DISC.
+> Avoid the [first MonoFix build](https://github.com/motiwert/FiiOFirmware/releases/tag/v2.73-monofix). A DISC owner reported slow playback over both wired and Bluetooth outputs.
 
 **[Download the MonoFix 2 microSD kit](installer/FiiO-DISC-V2.73-MonoFix2-microSD.zip?raw=true)** · [ZIP checksum](installer/FiiO-DISC-V2.73-MonoFix2-microSD.zip.sha256) · [Patch source ZIP](installer/DISC273-MonoFix2-source.zip?raw=true) · [Source checksum](installer/DISC273-MonoFix2-source.zip.sha256) · [Build and tests](MONOFIX2-BUILD.md)
+
+The ZIPs predate this test and still describe emulation results only. The installer and checksums are unchanged.
 
 Read the **[installation and recovery guide](MONOFIX2-INSTALL.txt)** first. Check the partition layout, firmware and recovery versions. Save the original backups on a computer. The installer replaces recovery and MainOS. A failed write can prevent booting and there is no automatic rollback.
 

@@ -1,13 +1,15 @@
 FiiO SNOWSKY DISC V2.73   |   MonoFix2, English UI, Wi-Fi off
-Experimental microSD kit   |   Disc CFW Installer v0.3.0
+Unofficial microSD kit   |   Disc CFW Installer v0.3.0
 
 READ BEFORE INSTALLING
 
 The first MonoFix build had a report of slow, low-pitched playback.
 This revision also corrects the channel count passed to the local player
-after decoding a low-rate mono track. The fix passed emulation only.
+after decoding a low-rate mono track.
+A DISC owner confirmed normal playback of the affected 16 kHz mono MP3
+after installing MonoFix 2.
 First try a stereo copy of the affected song on your existing firmware.
-If that also sounds slow, skip this experimental install.
+If that also sounds slow, skip this install.
 
 This optional test build changes playback of low-rate mono tracks in the
 built-in player. It lets the decoder follow the requested output rate
@@ -17,7 +19,7 @@ on your card, raise the headset microphone rate or add higher frequencies.
 Your own tracks are not bundled with this kit.
 
 If you only need to play a few affected tracks, using converted copies
-avoids a firmware write. This build has no physical DISC test results.
+avoids a firmware write.
 
 In English, the empty title in Now Playing and the pull-down panel reads
 "Nothing playing". The artist stays "FIIO". The system language row,
@@ -37,9 +39,8 @@ Check the firmware version in About.
 Stop if the version, layout or recovery is different or uncertain. The
 installer does not enforce this combination.
 
-This unofficial build has passed computer tests only. It has not been
-tested on a physical DISC. The installer replaces recovery first, then
-MainOS. It keeps the existing kernel and bootloader. A failed write or
+The installer replaces recovery first, then MainOS.
+It keeps the existing kernel and bootloader. A failed write or
 a system that does not boot can require external repair. There is no
 automatic rollback.
 
