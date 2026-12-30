@@ -1,0 +1,61 @@
+name: Build MonoFix2 Storage menu
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - storage_menu.py
+      - storage_menu/**
+      - test_storage_menu.py
+      - .github/workflows/storage-menu.yml
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install build and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y squashfs-tools qemu-user sqlite3 python3-venv
+          python3 -m venv .venv
+          .venv/bin/pip install unicorn==2.1.4
+      - name: Check original kit and test launcher patch
+        run: |
+          (cd installer && sha256sum -c FiiO-DISC-V2.73-MonoFix2-microSD.zip.sha256)
+          mkdir -p build-storage
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import storage_menu as p
+          with ZipFile('installer/FiiO-DISC-V2.73-MonoFix2-microSD.zip') as z:
+              Path('build-storage/base.squashfs').write_bytes(z.read(p.APP_DIR+p.OLD_MAIN))
+          PY
+          python3 test_storage_menu.py --image build-storage/base.squashfs
+      - name: Build and verify new microSD kit
+        run: |
+          python3 storage_menu.py installer/FiiO-DISC-V2.73-MonoFix2-microSD.zip build-storage/FiiO-DISC-V2.73-MonoFix2-Storage-microSD.zip
+          (cd build-storage && sha256sum -c FiiO-DISC-V2.73-MonoFix2-Storage-microSD.zip.sha256)
+          python3 - <<'PY'
+          from pathlib import Path
+          from zipfile import ZipFile
+          import storage_menu as p
+          with ZipFile('build-storage/'+p.NEW_KIT) as z:
+              Path('build-storage/patched.squashfs').write_bytes(z.read(p.APP_DIR+p.NEW_MAIN))
+          PY
+          .venv/bin/python test_image.py build-storage/patched.squashfs
+          .venv/bin/python test_menu.py build-storage/patched.squashfs
+          .venv/bin/python test_english.py build-storage/patched.squashfs
+          unsquashfs -cat build-storage/patched.squashfs usr/bin/mq_player > build-storage/mq_player
+          .venv/bin/python test_player.py build-storage/mq_player
+      - name: Upload verified firmware kit
+        uses: actions/upload-artifact@v4
+        with:
+          name: FiiO-DISC-V2.73-MonoFix2-Storage
+          path: |
+            build-storage/FiiO-DISC-V2.73-MonoFix2-Storage-microSD.zip
+            build-storage/FiiO-DISC-V2.73-MonoFix2-Storage-microSD.zip.sha256
+          if-no-files-found: error
+          compression-level: 0
