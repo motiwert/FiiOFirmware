@@ -18,6 +18,7 @@ EXIT = 0x9ff000
 STACK = 0x9fe000
 EXPECTED = '398d061b7098a5beb30b55bcd7bbd31987d3a34bef5a0bb811c51283f38cc249'
 ENGLISH = '32079caa9899550e1e9ed7e86d03078f40a5b6bad451311de537c2223886f573'
+STORAGE = 'd9f4fa7af084e510fb2681b9d86e31d1eefd22f0a13bf65275f887798dbcd7f9'
 TEXT = 0x920000
 ROWS = [0, 1, 3, 4, 5, 6, 7]
 
@@ -30,7 +31,7 @@ class MenuTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.ui = contents('usr/bin/mq_ui')
-        if hashlib.sha256(cls.ui).hexdigest() not in (EXPECTED, ENGLISH):
+        if hashlib.sha256(cls.ui).hexdigest() not in (EXPECTED, ENGLISH, STORAGE):
             raise ValueError('Test expects the V2.73 no-Wi-Fi-menu build')
         cls.labels = json.loads(contents('usr/project/config/ui/set_menu/system.json'))['label']
 

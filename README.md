@@ -33,6 +33,11 @@ The [MIT License](LICENSE) covers original project code and documentation only. 
 
 **Kosher - WiFi Less** is the unchanged MonoFix 2 package. A DISC owner confirmed normal playback of the affected 16 kHz mono MP3. The Wi-Fi block applies to the player software. It cannot guarantee radio silence during boot, recovery or privileged third-party app use.
 
+### Optional additional launcher patch (MonoFix2 + Storage)
+
+The optional [Storage menu patch](STORAGE-MENU-BUILD.md) replaces the Streaming tile with a direct shortcut to the native Storage mode. It builds on the exact Kosher / MonoFix2 installer above, preserving all previous audio, English UI and Wi-Fi modifications. [Download the small patch source ZIP](installer/DISC273-Storage-menu-patch.zip?raw=true) and follow the build instructions to produce a new microSD installer. The original MonoFix2 and Standard packages are unchanged. The new patch has passed MIPS regression tests but requires physical DISC testing.
+
+
 > [!WARNING]
 > Read the installation guide for your variant and check compatibility before flashing. Preserve your original backups on a computer. Use one installer folder at a time. The installer writes recovery and MainOS. A failed write can prevent booting. There is no automatic rollback.
 

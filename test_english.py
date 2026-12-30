@@ -22,7 +22,7 @@ class EnglishTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.data = contents(ui.UI)
-        if hashlib.sha256(cls.data).hexdigest() != menu.ENGLISH:
+        if hashlib.sha256(cls.data).hexdigest() not in (menu.ENGLISH, menu.STORAGE):
             raise ValueError('Expected V2.73 English build')
         cls.rows = ui.translations()
 
