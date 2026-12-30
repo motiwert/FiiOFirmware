@@ -35,7 +35,9 @@ The [MIT License](LICENSE) covers original project code and documentation only. 
 
 ### Optional additional launcher patch (MonoFix2 + Storage)
 
-The optional [Storage menu patch](STORAGE-MENU-BUILD.md) replaces the Streaming tile with a direct shortcut to the native Storage mode. It builds on the exact Kosher / MonoFix2 installer above, preserving all previous audio, English UI and Wi-Fi modifications. [Download the small patch source ZIP](installer/DISC273-Storage-menu-patch.zip?raw=true) and follow the build instructions to produce a new microSD installer. The original MonoFix2 and Standard packages are unchanged. The new patch has passed MIPS regression tests but requires physical DISC testing.
+The optional [Storage menu patch](STORAGE-MENU-BUILD.md) replaces the Streaming tile with a direct shortcut to the native Storage mode. It builds on the exact Kosher / MonoFix2 installer above, preserving all previous audio, English UI and Wi-Fi modifications. [Download the small patch source ZIP](installer/DISC273-Storage-menu-patch.zip?raw=true) and follow the build instructions to produce a new microSD installer. The original MonoFix2 and Standard packages are unchanged.
+
+**[Download the built MonoFix2 + Storage microSD kit (GitHub Actions artifact)](https://github.com/motiwert/FiiOFirmware/actions/runs/52739815564/artifacts/18235989415)** — sign in to GitHub if prompted; extract the outer artifact ZIP to obtain the installer ZIP and its checksum. [Build and tests](https://github.com/motiwert/FiiOFirmware/actions/runs/52739815564) succeeded, including full 3,497-entry filesystem comparison and the older firmware regression tests. The artifact expires on 2027-03-30; the rebuild script and original MonoFix2 kit remain in the repository. The patch has not yet been tested on physical DISC hardware.
 
 
 > [!WARNING]
